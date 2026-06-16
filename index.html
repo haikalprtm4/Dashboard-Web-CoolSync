@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolSync Smart AC</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light">
+
+<div class="container">
+
+  <div class="topbar">
+    <div>
+      <div class="brand">CoolSync Smart AC</div>
+      <h1 class="pagetitle">Monitor Ruangan</h1>
+    </div>
+    <div class="topright">
+      <button id="themeBtn" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+        <span id="themeTxt">Night</span>
+      </button>
+      <div class="conn-badge">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">Menghubungkan...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctrlrow">
+    <button class="cbtn" onclick="control('on', this)">Nyalakan AC</button>
+    <button class="cbtn active" id="btnAuto" onclick="control('auto', this)">Mode auto</button>
+    <button class="cbtn" onclick="control('off', this)">Matikan AC</button>
+  </div>
+
+  <div class="metrics">
+    <div class="mc">
+      <div class="mc-lbl">🌡️ Suhu ruangan</div>
+      <div class="mc-val" id="suhu">—</div>
+      <div class="mc-unit">°Celcius</div>
+    </div>
+    <div class="mc">
+      <div class="mc-lbl">⚡ Arus AC</div>
+      <div class="mc-val" id="arus">—</div>
+      <div class="mc-unit">Ampere</div>
+    </div>
+    <div class="mc">
+      <div class="mc-lbl">🚶 Gerakan</div>
+      <div class="mc-val small" id="gerak">—</div>
+      <div class="mc-unit">Sensor PIR</div>
+    </div>
+    <div class="mc">
+      <div class="mc-lbl">🔌 Status AC</div>
+      <div class="mc-val" id="acStatus">—</div>
+      <div class="mc-unit">SSR relay</div>
+    </div>
+    <div class="mc hemat-card">
+      <div class="mc-lbl">🌿 Hemat listrik</div>
+      <div class="mc-val green" id="hemat">—</div>
+      <div class="mc-unit">vs tanpa auto mode</div>
+      <div class="hemat-bar-bg">
+        <div class="hemat-bar" id="hematBar"></div>
+      </div>
+    </div>
+    <div class="mc">
+      <div class="mc-lbl">🕐 Update</div>
+      <div class="mc-val small" id="waktu">—</div>
+      <div class="mc-unit">waktu lokal</div>
+    </div>
+  </div>
+
+  <div class="aibox">
+    <div>
+      <div class="mc-lbl">🧠 Prediksi AI · mode auto</div>
+      <div class="ai-state" id="prediksi">Memuat...</div>
+      <div class="ai-rule" id="prediksiRule">—</div>
+    </div>
+    <div class="mode-info">
+      Mode: <strong id="modeLabel">AUTO</strong><br>
+      Manual: <span id="manualLabel">Tidak</span>
+    </div>
+  </div>
+
+  <div class="notif" id="notifBox">
+    <span>🔔</span>
+    <span id="notif">Menunggu data dari Firebase...</span>
+  </div>
+
+  <h2 class="sec">Realtime — suhu ruangan &amp; arus</h2>
+  <div class="legend">
+    <span><span class="leg-sq blue"></span>Suhu (°C)</span>
+    <span><span class="leg-sq amber dashed"></span>Arus (A)</span>
+  </div>
+  <div class="chart-wrap">
+    <canvas id="realtimeChart"></canvas>
+  </div>
+
+  <h2 class="sec">Historis — rata-rata suhu, arus &amp; hemat listrik</h2>
+  <div class="tabrow">
+    <button class="tab active" onclick="switchTab('daily', this)">Harian</button>
+    <button class="tab" onclick="switchTab('weekly', this)">Mingguan</button>
+    <button class="tab" onclick="switchTab('monthly', this)">Bulanan</button>
+  </div>
+  <div class="legend">
+    <span><span class="leg-sq blue"></span>Avg suhu (°C)</span>
+    <span><span class="leg-sq amber"></span>Avg arus (A)</span>
+    <span><span class="leg-sq green"></span>Hemat listrik (%)</span>
+  </div>
+  <div class="chart-wrap tall">
+    <canvas id="historyChart"></canvas>
+  </div>
+
+</div>
+
+<script type="module" src="javascript/app.js"></script>
+
+</body>
+</html>
